@@ -1,0 +1,108 @@
+{
+  "config": {
+    "version": "v1.0.0",
+    "system": "Python + VSC "
+  },
+  "slides": [
+    {
+      "id": 1,
+      "src": "Instalacion/1.jpg",
+      "log": "> print('Instalación Python + VSC')"
+    },
+    {
+      "id": 2,
+      "src": "Instalacion/2.jpg",
+      "log": "> Accediendo a python.org/downloads. Preparando instalación..."
+    },
+    {
+      "id": 3,
+      "src": "Instalacion/3.jpg",
+      "log": "> Selecciona tu versión de Python, descarga y ejecuta el instalador."
+    },
+    {
+      "id": 4,
+      "src": "Instalacion/4.jpg",
+      "log": "> IMPORTANTE: Debes añadir Python al PATH sino te causará problemas futuros."
+    },
+    {
+      "id": 5,
+      "src": "Instalacion/5.jpg",
+      "log": "> Es sugerible mantener esas casillas seleccionadas."
+    },
+    {
+      "id": 6,
+      "src": "Instalacion/6.jpg",
+      "log": "> Revisa donde quedará instalado Python. Es bueno saberlo."
+    },
+    {
+      "id": 7,
+      "src": "Instalacion/7.jpg",
+      "log": "> Comienza la instalación..."
+    },
+    {
+      "id": 8,
+      "src": "Instalacion/8.jpg",
+      "log": "> Al terminar cierra la ventana del instalador."
+    },
+    {
+      "id": 9,
+      "src": "Instalacion/9.jpg",
+      "log": "> Ingresa a la página web: 'https://code.visualstudio.com/' y descarga el instalador."
+    },
+    {
+      "id": 10,
+      "src": "Instalacion/10.jpg",
+      "log": "> Lee y en su caso acepta los términos del acuerdo de licencia."
+    },
+    {
+      "id": 11,
+      "src": "Instalacion/11.jpg",
+      "log": "> Define la ruta de instalación en la unidad principal."
+    },
+    {
+      "id": 12,
+      "src": "Instalacion/12.jpg",
+      "log": "> Asegura que la opción 'Agregar a PATH' esté marcada."
+    },
+    {
+      "id": 13,
+      "src": "Instalacion/13.jpg",
+      "log": "> Confirma la instalación."
+    },
+    {
+      "id": 14,
+      "src": "Instalacion/14.jpg",
+      "log": "> Comienza la instalación..."
+    },
+    {
+      "id": 15,
+      "src": "Instalacion/15.jpg",
+      "log": "> Cierra la ventana del instalador de VSC."
+    },
+    {
+      "id": 16,
+      "src": "Instalacion/16.jpg",
+      "log": "> Abre el panel de Extensiones."
+    },
+    {
+      "id": 17,
+      "src": "Instalacion/17.jpg",
+      "log": "> Buscando 'Python' en el marketplace de extensiones."
+    },
+    {
+      "id": 18,
+      "src": "Instalacion/18.jpg",
+      "log": "> Instalando la extensión oficial de Python (publicada por Microsoft)."
+    },
+    {
+      "id": 19,
+      "src": "Instalacion/19.jpg",
+      "log": "> Disfruta de VSC."
+    },
+    {
+      "id": 20,
+      "src": "Instalacion/20.jpg",
+      "log": "> Aquí encontrarás el estado de las versiones de Python."
+    }
+  ]
+}

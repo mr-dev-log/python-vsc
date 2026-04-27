@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR. DEV LOG | Manual de Instalación</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: { dark: '#0a0a0a', metal: '#2a2d34', neon: '#00f0ff', danger: '#ff003c' }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(0, 240, 255, 0.5), inset 0 0 20px rgba(0, 240, 255, 0.2)',
+                        'danger': '0 0 15px rgba(255, 0, 60, 0.5)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #000; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        #canvas-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; }
+        .glass-panel { background: rgba(42, 45, 52, 0.85); backdrop-filter: blur(10px); border: 1px solid #4a4d54; }
+        .carousel-img { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease; }
+    </style>
+</head>
+<body class="text-white flex flex-col items-center justify-center h-screen">
+
+    <div id="canvas-container"></div>
+
+    <main class="relative z-10 w-11/12 max-w-5xl h-[85vh] glass-panel shadow-neon rounded-lg flex flex-col p-6 border-b-4 border-cyber-neon">
+        
+        <header class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-black uppercase tracking-widest text-cyber-neon drop-shadow-md">
+                MR. DEV LOG <span class="text-cyber-danger">///</span> MANUAL
+            </h1>
+            <div class="flex items-center gap-4">
+                <span id="system-status" class="text-sm font-bold px-3 py-1 bg-cyber-dark text-cyber-neon border border-cyber-neon rounded shadow-neon">
+                    Control Manual
+                </span>
+                <span id="system-version" class="text-gray-400 font-mono text-sm">Cargando datos...</span>
+            </div>
+        </header>
+
+        <div class="flex-1 relative flex flex-col items-center justify-center overflow-hidden bg-cyber-dark rounded border border-gray-700">
+            
+            <img id="current-slide" src="" alt="Cargando..." 
+                 class="carousel-img object-contain w-full h-[85%] p-2">
+            
+            <div class="w-full h-[15%] bg-black border-t border-gray-800 flex items-center px-4 font-mono text-cyber-neon text-sm">
+                <span id="slide-log-text" class="animate-pulse">Cargando base de datos JSON...</span>
+            </div>
+
+            <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-cyber-metal hover:bg-cyber-neon hover:text-black text-cyber-neon border border-cyber-neon font-bold py-2 px-4 rounded transition-all shadow-neon z-20">
+                &#9664; PREV
+            </button>
+            <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-cyber-metal hover:bg-cyber-neon hover:text-black text-cyber-neon border border-cyber-neon font-bold py-2 px-4 rounded transition-all shadow-neon z-20">
+                NEXT &#9654;
+            </button>
+        </div>
+        
+        <footer class="mt-6 flex justify-between items-center font-mono">
+            <div class="text-gray-400 text-xs flex gap-4 items-center">
+                <div>
+                    Navegación Estándar: <br> 
+                    <span class="text-cyber-neon font-bold">Haz clic en los botones PREV / NEXT para explorar el manual.</span>
+                </div>
+            </div>
+            <div class="text-2xl font-black text-cyber-neon">
+                <span id="slide-counter">00</span> <span class="text-gray-600">/ <span id="total-counter">00</span></span>
+            </div>
+        </footer>
+    </main>
+    
+    <script>
+        // ==========================================
+        // 1. CARGA DE JSON Y LÓGICA DEL CARRUSEL
+        // ==========================================
+        let slideData = [];
+        let currentIndex = 0;
+
+        const slideImg = document.getElementById('current-slide');
+        const slideLog = document.getElementById('slide-log-text');
+        const slideCounter = document.getElementById('slide-counter');
+        const totalCounter = document.getElementById('total-counter');
+        const systemVersion = document.getElementById('system-version');
+
+        // Función asíncrona para leer el JSON
+        async function loadManualData() {
+            try {
+                const response = await fetch('datos.json');
+                if (!response.ok) throw new Error('Error de red al cargar JSON');
+                
+                const data = await response.json();
+                slideData = data.slides;
+                
+                // Cargar config
+                systemVersion.innerText = `${data.config.system} | ${data.config.version}`;
+                totalCounter.innerText = slideData.length.toString().padStart(2, '0');
+                
+                // Renderizar primera lámina
+                renderSlide(0, 'next');
+            } catch (error) {
+                console.error("Error leyendo datos.json:", error);
+                slideLog.innerText = "> ERROR CRÍTICO: No se pudo cargar datos.json. ¿Estás en un servidor local?";
+                slideLog.classList.replace('text-cyber-neon', 'text-cyber-danger');
+            }
+        }
+
+        function renderSlide(index, direction) {
+            if (slideData.length === 0) return;
+
+            const slide = slideData[index];
+            
+            // Efecto de salida
+            slideImg.style.transform = `scale(0.9) translateX(${direction === 'next' ? '-50px' : '50px'}) rotateY(${direction === 'next' ? '-10deg' : '10deg'})`;
+            slideImg.style.opacity = '0';
+            slideLog.style.opacity = '0';
+
+            setTimeout(() => {
+                slideImg.src = slide.src;
+                slideLog.innerText = slide.log || `> Desplegando archivo: ${slide.src}`;
+                slideCounter.innerText = (index + 1).toString().padStart(2, '0');
+                
+                // Efecto de entrada
+                slideImg.style.transform = `scale(1) translateX(0) rotateY(0deg)`;
+                slideImg.style.opacity = '1';
+                slideLog.style.opacity = '1';
+            }, 250);
+        }
+
+        function nextSlide() {
+            if (currentIndex < slideData.length - 1) {
+                currentIndex++;
+                renderSlide(currentIndex, 'next');
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderSlide(currentIndex, 'prev');
+            }
+        }
+
+        // Inicializar carga de datos
+        loadManualData();
+
+        // ==========================================
+        // 2. ANIMACIÓN 3D (Three.js)
+        // ==========================================
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x000000, 0.002);
+        const camera3d = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const geometry = new THREE.PlaneGeometry(200, 200, 40, 40);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.15 });
+        const plane = new THREE.Mesh(geometry, material);
+        plane.rotation.x = -Math.PI / 2;
+        plane.position.y = -10;
+        scene.add(plane);
+
+        const particlesGeo = new THREE.BufferGeometry();
+        const particlesCount = 500;
+        const posArray = new Float32Array(particlesCount * 3);
+        for(let i = 0; i < particlesCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 100;
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMat = new THREE.PointsMaterial({ size: 0.2, color: 0xff003c });
+        const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+        scene.add(particlesMesh);
+
+        camera3d.position.z = 30;
+        camera3d.position.y = 5;
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            plane.rotation.z -= 0.0005;
+            particlesMesh.rotation.y += 0.001;
+            renderer.render(scene, camera3d);
+        }
+        animate3D();
+
+        window.addEventListener('resize', () => {
+            camera3d.aspect = window.innerWidth / window.innerHeight;
+            camera3d.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
