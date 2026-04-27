@@ -31,49 +31,59 @@
         .carousel-img { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease; }
     </style>
 </head>
-<body class="text-white flex flex-col items-center justify-center h-screen">
+<body class="text-white flex flex-col items-center justify-center min-h-screen">
 
     <div id="canvas-container"></div>
 
-    <main class="relative z-10 w-11/12 max-w-5xl h-[85vh] glass-panel shadow-neon rounded-lg flex flex-col p-6 border-b-4 border-cyber-neon">
+    <main class="relative z-10 w-[95%] md:w-11/12 max-w-5xl h-[92vh] md:h-[85vh] glass-panel shadow-neon rounded-lg flex flex-col p-3 md:p-6 border-b-4 border-cyber-neon">
         
-        <header class="flex justify-between items-center mb-6">
-            <h1 class="text-3xl font-black uppercase tracking-widest text-cyber-neon drop-shadow-md">
-                MR. DEV LOG <span class="text-cyber-danger">///</span> MANUAL
+        <header class="flex flex-col md:flex-row justify-between items-center mb-3 md:mb-6 gap-2">
+            <h1 class="text-xl md:text-3xl font-black uppercase tracking-widest text-cyber-neon drop-shadow-md text-center md:text-left">
+                MR. DEV LOG <span class="text-cyber-danger">///</span> Python + VSC
             </h1>
-            <div class="flex items-center gap-4">
-                <span id="system-status" class="text-sm font-bold px-3 py-1 bg-cyber-dark text-cyber-neon border border-cyber-neon rounded shadow-neon">
-                    Control Manual
+            <div class="flex items-center gap-2 md:gap-4">
+                <span id="system-status" class="text-xs md:text-sm font-bold px-2 md:px-3 py-1 bg-cyber-dark text-cyber-neon border border-cyber-neon rounded shadow-neon">
+                    Manual
                 </span>
-                <span id="system-version" class="text-gray-400 font-mono text-sm">Cargando datos...</span>
+                <span id="system-version" class="text-gray-400 font-mono text-xs md:text-sm">Cargando...</span>
             </div>
         </header>
 
-        <div class="flex-1 relative flex flex-col items-center justify-center overflow-hidden bg-cyber-dark rounded border border-gray-700">
+        <div class="flex-1 relative flex flex-col overflow-hidden bg-cyber-dark rounded border border-gray-700">
             
-            <img id="current-slide" src="" alt="Cargando..." 
-                 class="carousel-img object-contain w-full h-[85%] p-2">
+            <div class="flex-1 w-full relative flex items-center justify-center p-2 overflow-hidden">
+                <img id="current-slide" src="" alt="Cargando..." 
+                     class="carousel-img object-contain max-w-full max-h-full">
+                
+                <button onclick="prevSlide()" class="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 bg-cyber-metal hover:bg-cyber-neon hover:text-black text-cyber-neon border border-cyber-neon font-bold py-2 px-4 rounded transition-all shadow-neon z-20">
+                    &#9664; PREV
+                </button>
+                <button onclick="nextSlide()" class="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 bg-cyber-metal hover:bg-cyber-neon hover:text-black text-cyber-neon border border-cyber-neon font-bold py-2 px-4 rounded transition-all shadow-neon z-20">
+                    NEXT &#9654;
+                </button>
+            </div>
             
-            <div class="w-full h-[15%] bg-black border-t border-gray-800 flex items-center px-4 font-mono text-cyber-neon text-sm">
+            <div class="w-full min-h-[4rem] bg-black border-t border-b md:border-b-0 border-gray-800 flex items-center px-4 py-2 font-mono text-cyber-neon text-xs md:text-sm">
                 <span id="slide-log-text" class="animate-pulse">Cargando base de datos JSON...</span>
             </div>
 
-            <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-cyber-metal hover:bg-cyber-neon hover:text-black text-cyber-neon border border-cyber-neon font-bold py-2 px-4 rounded transition-all shadow-neon z-20">
-                &#9664; PREV
-            </button>
-            <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-cyber-metal hover:bg-cyber-neon hover:text-black text-cyber-neon border border-cyber-neon font-bold py-2 px-4 rounded transition-all shadow-neon z-20">
-                NEXT &#9654;
-            </button>
+            <div class="w-full flex md:hidden bg-cyber-dark p-2 gap-2">
+                <button onclick="prevSlide()" class="flex-1 bg-cyber-metal text-cyber-neon border border-cyber-neon font-bold py-3 rounded shadow-neon active:bg-cyber-neon active:text-black active:scale-95 transition-all z-20">
+                    &#9664; PREV
+                </button>
+                <button onclick="nextSlide()" class="flex-1 bg-cyber-metal text-cyber-neon border border-cyber-neon font-bold py-3 rounded shadow-neon active:bg-cyber-neon active:text-black active:scale-95 transition-all z-20">
+                    NEXT &#9654;
+                </button>
+            </div>
+
         </div>
         
-        <footer class="mt-6 flex justify-between items-center font-mono">
-            <div class="text-gray-400 text-xs flex gap-4 items-center">
-                <div>
-                    Navegación Estándar: <br> 
-                    <span class="text-cyber-neon font-bold">Haz clic en los botones PREV / NEXT para explorar el manual.</span>
-                </div>
+        <footer class="mt-3 md:mt-6 flex justify-between items-center font-mono">
+            <div class="text-gray-400 text-[10px] md:text-xs hidden md:block">
+                Navegación Estándar: <br> 
+                <span class="text-cyber-neon font-bold">Usa los botones PREV / NEXT para explorar el manual.</span>
             </div>
-            <div class="text-2xl font-black text-cyber-neon">
+            <div class="text-xl md:text-2xl font-black text-cyber-neon mx-auto md:mx-0">
                 <span id="slide-counter">00</span> <span class="text-gray-600">/ <span id="total-counter">00</span></span>
             </div>
         </footer>
@@ -92,7 +102,6 @@
         const totalCounter = document.getElementById('total-counter');
         const systemVersion = document.getElementById('system-version');
 
-        // Función asíncrona para leer el JSON
         async function loadManualData() {
             try {
                 const response = await fetch('datos.json');
@@ -101,11 +110,9 @@
                 const data = await response.json();
                 slideData = data.slides;
                 
-                // Cargar config
                 systemVersion.innerText = `${data.config.system} | ${data.config.version}`;
                 totalCounter.innerText = slideData.length.toString().padStart(2, '0');
                 
-                // Renderizar primera lámina
                 renderSlide(0, 'next');
             } catch (error) {
                 console.error("Error leyendo datos.json:", error);
@@ -119,7 +126,6 @@
 
             const slide = slideData[index];
             
-            // Efecto de salida
             slideImg.style.transform = `scale(0.9) translateX(${direction === 'next' ? '-50px' : '50px'}) rotateY(${direction === 'next' ? '-10deg' : '10deg'})`;
             slideImg.style.opacity = '0';
             slideLog.style.opacity = '0';
@@ -129,7 +135,6 @@
                 slideLog.innerText = slide.log || `> Desplegando archivo: ${slide.src}`;
                 slideCounter.innerText = (index + 1).toString().padStart(2, '0');
                 
-                // Efecto de entrada
                 slideImg.style.transform = `scale(1) translateX(0) rotateY(0deg)`;
                 slideImg.style.opacity = '1';
                 slideLog.style.opacity = '1';
@@ -150,7 +155,6 @@
             }
         }
 
-        // Inicializar carga de datos
         loadManualData();
 
         // ==========================================
@@ -171,7 +175,7 @@
         scene.add(plane);
 
         const particlesGeo = new THREE.BufferGeometry();
-        const particlesCount = 500;
+        const particlesCount = 300; // Reducido ligeramente para mejor rendimiento en móviles
         const posArray = new Float32Array(particlesCount * 3);
         for(let i = 0; i < particlesCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 100;
         particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
